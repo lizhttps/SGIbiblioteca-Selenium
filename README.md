@@ -27,14 +27,6 @@ Repositorio para la **Tarea 4: Pruebas Automatizadas con Selenium** (ITLA), impl
   - Reporte HTML con resultados de ejecución
   - Capturas de pantalla automáticas por cada escenario de prueba
 
----
-
-## 🔗 Entregables de la Tarea
-
-- **Tablero de Historias de Usuario (Jira / Azure DevOps):** *(Agregar enlace público aquí)*
-- **Video Demostrativo (YouTube / OneDrive):** *(Agregar enlace público aquí)*
-
----
 
 ## 🚀 Cómo Ejecutar la Aplicación y las Pruebas
 
@@ -74,6 +66,4 @@ dotnet run --project SGI.WEB --launch-profile https
 
 ---
 
-## 👤 Autor
 
-Proyecto académico — ITLA
