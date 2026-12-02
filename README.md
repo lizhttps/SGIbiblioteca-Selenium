@@ -1,4 +1,4 @@
-# 📚 SGIbiblioteca — Pruebas Automatizadas con Selenium (Tarea 4)
+# 📚 SGIbiblioteca - Pruebas Automatizadas con Selenium (Tarea 4)
 
 Repositorio para la **Tarea 4: Pruebas Automatizadas con Selenium** (ITLA), implementado sobre el **Sistema de Gestión Integral de Biblioteca (SGIbiblioteca)**.
 
@@ -23,6 +23,7 @@ Repositorio para la **Tarea 4: Pruebas Automatizadas con Selenium** (ITLA), impl
   - ✅ Camino feliz
   - ❌ Prueba negativa
   - ⚠️ Prueba de límites
+    
 - **Evidencias generadas automáticamente:**
   - Reporte HTML con resultados de ejecución ([`reports/TestReport.html`](reports/TestReport.html))
   - Capturas de pantalla automáticas por cada escenario de prueba ([`screenshots/`](screenshots/))
