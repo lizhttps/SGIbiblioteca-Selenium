@@ -48,9 +48,6 @@ dotnet run --project SGI.APII --launch-profile https
 dotnet run --project SGI.WEB --launch-profile https
 ```
 
-### 4. Ejecutar las pruebas de Selenium
-*(Agregar aquí el comando de ejecución una vez creado el proyecto de pruebas, por ejemplo `dotnet test` o `pytest`)*
-
 ---
 
 ## 📦 Arquitectura de `SGIbiblioteca`
