@@ -1,71 +1,72 @@
 using OpenQA.Selenium;
 
-namespace SGI.SeleniumTests.Pages;
-
-public class LoginPage : BasePage
+namespace SGI.SeleniumTests.Pages
 {
-    private static readonly By CorreoInput = By.Id("Correo");
-    private static readonly By PasswordInput = By.Id("Password");
-    private static readonly By SubmitButton = By.CssSelector("form button[type='submit']");
-    private static readonly By ValidationSummary = By.CssSelector(".validation-summary-errors, div.text-danger");
-    private static readonly By FieldValidationErrors = By.CssSelector("span.text-danger");
-    private static readonly By LogoutButton = By.CssSelector("form[action='/Account/Logout'] button[type='submit']");
-
-    public LoginPage(IWebDriver driver, string baseUrl, int timeoutSeconds = 10)
-        : base(driver, baseUrl, timeoutSeconds) { }
-
-    public void Navigate()
+    public class LoginPage : BasePage
     {
-        Driver.Navigate().GoToUrl($"{BaseUrl}/Account/Login");
-        WaitVisible(CorreoInput);
-    }
+        private static readonly By CorreoInput = By.Id("Correo");
+        private static readonly By PasswordInput = By.Id("Password");
+        private static readonly By SubmitButton = By.CssSelector("form button[type='submit']");
+        private static readonly By ValidationSummary = By.CssSelector(".validation-summary-errors, div.text-danger");
+        private static readonly By FieldValidationErrors = By.CssSelector("span.text-danger");
+        private static readonly By LogoutButton = By.CssSelector("form[action='/Account/Logout'] button[type='submit']");
 
-    public void Login(string correo, string password)
-    {
-        ClearAndType(CorreoInput, correo);
-        ClearAndType(PasswordInput, password);
-        WaitClickable(SubmitButton).Click();
-    }
+        public LoginPage(IWebDriver driver, string baseUrl, int timeoutSeconds = 10)
+            : base(driver, baseUrl, timeoutSeconds) { }
 
-    public bool IsOnLoginPage()
-    {
-        if (Driver.Url.Contains("/Account/Login", StringComparison.OrdinalIgnoreCase))
-            return true;
-        return Driver.FindElements(CorreoInput).Count > 0 && Driver.FindElements(PasswordInput).Count > 0;
-    }
-
-    public bool IsLogoutButtonVisible()
-    {
-        try
+        public void Navigate()
         {
-            var els = Driver.FindElements(LogoutButton);
-            return els.Count > 0 && els[0].Displayed;
+            Driver.Navigate().GoToUrl($"{BaseUrl}/Account/Login");
+            WaitVisible(CorreoInput);
         }
-        catch
-        {
-            return false;
-        }
-    }
 
-    public void Logout()
-    {
-        WaitClickable(LogoutButton).Click();
-        Wait.Until(d => !IsLogoutButtonVisible());
-    }
+        public void Login(string correo, string password)
+        {
+            ClearAndType(CorreoInput, correo);
+            ClearAndType(PasswordInput, password);
+            WaitClickable(SubmitButton).Click();
+        }
 
-    public string GetErrorMessages()
-    {
-        var texts = new List<string>();
-        foreach (var el in Driver.FindElements(ValidationSummary))
+        public bool IsOnLoginPage()
         {
-            if (el.Displayed && !string.IsNullOrWhiteSpace(el.Text))
-                texts.Add(el.Text.Trim());
+            if (Driver.Url.Contains("/Account/Login", StringComparison.OrdinalIgnoreCase))
+                return true;
+            return Driver.FindElements(CorreoInput).Count > 0 && Driver.FindElements(PasswordInput).Count > 0;
         }
-        foreach (var el in Driver.FindElements(FieldValidationErrors))
+
+        public bool IsLogoutButtonVisible()
         {
-            if (el.Displayed && !string.IsNullOrWhiteSpace(el.Text))
-                texts.Add(el.Text.Trim());
+            try
+            {
+                var botones = Driver.FindElements(LogoutButton);
+                return botones.Count > 0 && botones[0].Displayed;
+            }
+            catch
+            {
+                return false;
+            }
         }
-        return string.Join(" | ", texts);
+
+        public void Logout()
+        {
+            WaitClickable(LogoutButton).Click();
+            Wait.Until(d => !IsLogoutButtonVisible());
+        }
+
+        public string GetErrorMessages()
+        {
+            var mensajes = new List<string>();
+            foreach (var el in Driver.FindElements(ValidationSummary))
+            {
+                if (el.Displayed && !string.IsNullOrWhiteSpace(el.Text))
+                    mensajes.Add(el.Text.Trim());
+            }
+            foreach (var el in Driver.FindElements(FieldValidationErrors))
+            {
+                if (el.Displayed && !string.IsNullOrWhiteSpace(el.Text))
+                    mensajes.Add(el.Text.Trim());
+            }
+            return string.Join(" | ", mensajes);
+        }
     }
 }

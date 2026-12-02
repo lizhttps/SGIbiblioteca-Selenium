@@ -1,82 +1,72 @@
 using SGI.SeleniumTests.Pages;
 
-namespace SGI.SeleniumTests.Tests;
-
-[TestFixture]
-public class US01_LoginTests : BaseTest
+namespace SGI.SeleniumTests.Tests
 {
-    protected override string StoryName => "US-01: Iniciar sesión en el sistema como Bibliotecario";
-    protected override string JiraStoryId => "SGIB-2";
-
-    [Test]
-    [Property("JiraId", "SGIB-7")]
-    [Property("TestCode", "TC-01.1")]
-    [Property("TestType", "Camino feliz")]
-    public void TC01_1_Login_Exitoso_Y_Logout_Como_Bibliotecario()
+    [TestFixture]
+    public class US01_LoginTests : BaseTest
     {
+        protected override string StoryName => "US-01: Iniciar sesión en el sistema como Bibliotecario";
+        protected override string JiraStoryId => "SGIB-2";
 
-        // TEST BASADOS EN LAS HISTORIAS DE USUAIRO.
-        EnsureBibliotecarioCredentialsConfigured();
-
-        // Verificar que acceso sin sesión a ruta protegida redirige a Login
-        Driver.Navigate().GoToUrl($"{Settings.BaseUrl}/Libro/Index");
-        Wait.Until(d => d.Url.Contains("/Account/Login", StringComparison.OrdinalIgnoreCase));
-
-        var loginPage = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
-        loginPage.Login(Settings.BibliotecarioEmail, Settings.BibliotecarioPassword);
-
-        Wait.Until(d => !loginPage.IsOnLoginPage() && loginPage.IsLogoutButtonVisible());
-        Assert.That(loginPage.IsLogoutButtonVisible(), Is.True, "Debe mostrarse el botón Cerrar sesión.");
-
-        // Verificar cierre de sesión e invalidación de cookie
-        loginPage.Logout();
-        Driver.Navigate().GoToUrl($"{Settings.BaseUrl}/Libro/Index");
-        Wait.Until(d => d.Url.Contains("/Account/Login", StringComparison.OrdinalIgnoreCase));
-        Assert.That(loginPage.IsOnLoginPage(), Is.True, "Tras cerrar sesión, debe redirigir al Login.");
-    }
-
-    [Test]
-    [Property("JiraId", "SGIB-8")]
-    [Property("TestCode", "TC-01.2")]
-    [Property("TestType", "Negativa")]
-    public void TC01_2_Login_Con_Credenciales_Incorrectas_Muestra_Error()
-    {
-        var loginPage = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
-        loginPage.Navigate();
-        loginPage.Login("noexiste_qa@ejemplo.com", "ClaveIncorrecta123!");
-
-        Wait.Until(d => !string.IsNullOrWhiteSpace(loginPage.GetErrorMessages()));
-        Assert.Multiple(() =>
+        [Test]
+        [Property("JiraId", "SGIB-7")]
+        [Property("TestCode", "TC-01.1")]
+        [Property("TestType", "Camino feliz")]
+        public void TC01_1_LoginYLogout()
         {
-            Assert.That(loginPage.IsOnLoginPage(), Is.True, "Debe permanecer en la pantalla de Login.");
-            Assert.That(loginPage.IsLogoutButtonVisible(), Is.False, "No debe iniciar sesión.");
-            Assert.That(loginPage.GetErrorMessages(), Is.Not.Empty, "Debe mostrar mensaje de error.");
-        });
-    }
+            VerificarCredenciales();
 
-    [Test]
-    [Property("JiraId", "SGIB-9")]
-    [Property("TestCode", "TC-01.3")]
-    [Property("TestType", "Límites")]
-    public void TC01_3_Login_Campos_Vacios_Y_Cadenas_Largas_Sin_Error500()
-    {
-        var loginPage = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
-        loginPage.Navigate();
+            // Sin sesion debe mandar al login
+            Driver.Navigate().GoToUrl($"{Settings.BaseUrl}/Libro/Index");
+            Wait.Until(d => d.Url.Contains("/Account/Login", StringComparison.OrdinalIgnoreCase));
 
-        //  Campos vacíos
-        loginPage.Login("", "");
-        Wait.Until(d => !string.IsNullOrWhiteSpace(loginPage.GetErrorMessages()));
-        Assert.That(loginPage.IsOnLoginPage(), Is.True, "Con campos vacíos debe permanecer en Login.");
+            var login = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            login.Login(Settings.BibliotecarioEmail, Settings.BibliotecarioPassword);
 
-        //  Cadena larga (256 caracteres)
-        var longEmail = new string('a', 240) + "@test.com";
-        var longPassword = new string('x', 256);
-        loginPage.Login(longEmail, longPassword);
+            Wait.Until(d => !login.IsOnLoginPage() && login.IsLogoutButtonVisible());
+            Assert.IsTrue(login.IsLogoutButtonVisible(), "no salio el boton de cerrar sesion");
 
-        Assert.Multiple(() =>
+            login.Logout();
+            Driver.Navigate().GoToUrl($"{Settings.BaseUrl}/Libro/Index");
+            Wait.Until(d => d.Url.Contains("/Account/Login", StringComparison.OrdinalIgnoreCase));
+            Assert.IsTrue(login.IsOnLoginPage(), "despues de salir no volvio al login");
+        }
+
+        [Test]
+        [Property("JiraId", "SGIB-8")]
+        [Property("TestCode", "TC-01.2")]
+        [Property("TestType", "Negativa")]
+        public void TC01_2_CredencialesIncorrectas()
         {
-            Assert.That(loginPage.IsOnLoginPage(), Is.True, "Debe permanecer en Login sin caer en error 500.");
+            var login = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            login.Navigate();
+            login.Login("noexiste@test.com", "ClaveMala123!");
+
+            Wait.Until(d => !string.IsNullOrWhiteSpace(login.GetErrorMessages()));
+            Assert.IsTrue(login.IsOnLoginPage(), "debe seguir en login");
+            Assert.IsFalse(login.IsLogoutButtonVisible(), "no debe iniciar sesion");
+            Assert.IsNotEmpty(login.GetErrorMessages());
+        }
+
+        [Test]
+        [Property("JiraId", "SGIB-9")]
+        [Property("TestCode", "TC-01.3")]
+        [Property("TestType", "Límites")]
+        public void TC01_3_CamposVaciosYTextoLargo()
+        {
+            var login = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            login.Navigate();
+
+            login.Login("", "");
+            Wait.Until(d => !string.IsNullOrWhiteSpace(login.GetErrorMessages()));
+            Assert.IsTrue(login.IsOnLoginPage());
+
+            var correoLargo = new string('a', 247) + "@test.com";
+            var claveLarga = new string('x', 256);
+            login.Login(correoLargo, claveLarga);
+
+            Assert.IsTrue(login.IsOnLoginPage(), "se quedo fuera del login");
             Assert.That(Driver.PageSource, Does.Not.Contain("HTTP ERROR 500").IgnoreCase);
-        });
+        }
     }
 }

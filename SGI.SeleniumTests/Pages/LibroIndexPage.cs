@@ -1,71 +1,73 @@
 using OpenQA.Selenium;
 
-namespace SGI.SeleniumTests.Pages;
-
-public class LibroIndexPage : BasePage
+namespace SGI.SeleniumTests.Pages
 {
-    private static readonly By SearchInput = By.Id("inputBuscador");
-    private static readonly By ClearSearchButton = By.CssSelector("button[onclick='limpiarBuscador()']");
-    private static readonly By NewLibroButton = By.CssSelector("a[href*='/Libro/Create']");
-    private static readonly By BookCards = By.CssSelector(".tarjeta-libro");
-    private static readonly By NoResultsBox = By.Id("sinResultados");
-
-    public LibroIndexPage(IWebDriver driver, string baseUrl, int timeoutSeconds = 10)
-        : base(driver, baseUrl, timeoutSeconds) { }
-
-    public void Navigate()
+    public class LibroIndexPage : BasePage
     {
-        Driver.Navigate().GoToUrl($"{BaseUrl}/Libro/Index");
-        WaitVisible(SearchInput);
-    }
+        private static readonly By SearchInput = By.Id("inputBuscador");
+        private static readonly By ClearSearchButton = By.CssSelector("button[onclick='limpiarBuscador()']");
+        private static readonly By NewLibroButton = By.CssSelector("a[href*='/Libro/Create']");
+        private static readonly By BookCards = By.CssSelector(".tarjeta-libro");
+        private static readonly By NoResultsBox = By.Id("sinResultados");
 
-    public void ClickNewLibro() => WaitClickable(NewLibroButton).Click();
+        public LibroIndexPage(IWebDriver driver, string baseUrl, int timeoutSeconds = 10)
+            : base(driver, baseUrl, timeoutSeconds) { }
 
-    public void Search(string text)
-    {
-        ClearAndType(SearchInput, text);
-        var js = (IJavaScriptExecutor)Driver;
-        js.ExecuteScript("if (typeof filtrarLibros === 'function') filtrarLibros();");
-    }
+        public void Navigate()
+        {
+            Driver.Navigate().GoToUrl($"{BaseUrl}/Libro/Index");
+            WaitVisible(SearchInput);
+        }
 
-    public void ClearSearch() => WaitClickable(ClearSearchButton).Click();
+        public void ClickNewLibro() => WaitClickable(NewLibroButton).Click();
 
-    public List<IWebElement> GetVisibleCards()
-    {
-        return Driver.FindElements(BookCards)
-            .Where(c => c.Displayed && !c.GetAttribute("class").Contains("d-none"))
-            .ToList();
-    }
+        public void Search(string text)
+        {
+            ClearAndType(SearchInput, text);
+            // Ejecuta el filtro JS directo para no depender del evento keyup
+            var js = (IJavaScriptExecutor)Driver;
+            js.ExecuteScript("if (typeof filtrarLibros === 'function') filtrarLibros();");
+        }
 
-    public bool IsBookVisibleByTitleOrIsbn(string text)
-    {
-        return GetVisibleCards().Any(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase));
-    }
+        public void ClearSearch() => WaitClickable(ClearSearchButton).Click();
 
-    public bool IsNoResultsVisible()
-    {
-        var el = Driver.FindElement(NoResultsBox);
-        return el.Displayed && !el.GetAttribute("class").Contains("d-none");
-    }
+        public List<IWebElement> GetVisibleCards()
+        {
+            return Driver.FindElements(BookCards)
+                .Where(c => c.Displayed && !c.GetAttribute("class").Contains("d-none"))
+                .ToList();
+        }
 
-    public void ClickDetailsForBook(string text)
-    {
-        var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
-            ?? throw new NoSuchElementException($"No se encontro tarjeta de libro con texto '{text}'.");
-        card.FindElement(By.CssSelector("a[href*='/Libro/Details/']")).Click();
-    }
+        public bool IsBookVisibleByTitleOrIsbn(string text)
+        {
+            return GetVisibleCards().Any(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase));
+        }
 
-    public void ClickEditForBook(string text)
-    {
-        var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
-            ?? throw new NoSuchElementException($"No se encontro tarjeta de libro con texto '{text}'.");
-        card.FindElement(By.CssSelector("a[href*='/Libro/Edit/']")).Click();
-    }
+        public bool IsNoResultsVisible()
+        {
+            var el = Driver.FindElement(NoResultsBox);
+            return el.Displayed && !el.GetAttribute("class").Contains("d-none");
+        }
 
-    public void ClickDeleteForBook(string text)
-    {
-        var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
-            ?? throw new NoSuchElementException($"No se encontoó tarjeta de libro con texo '{text}'.");
-        card.FindElement(By.CssSelector("a[href*='/Libro/Delete/']")).Click();
+        public void ClickDetailsForBook(string text)
+        {
+            var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
+                ?? throw new NoSuchElementException($"No se encontro la tarjeta de '{text}'.");
+            card.FindElement(By.CssSelector("a[href*='/Libro/Details/']")).Click();
+        }
+
+        public void ClickEditForBook(string text)
+        {
+            var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
+                ?? throw new NoSuchElementException($"No se encontro la tarjeta de '{text}'.");
+            card.FindElement(By.CssSelector("a[href*='/Libro/Edit/']")).Click();
+        }
+
+        public void ClickDeleteForBook(string text)
+        {
+            var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
+                ?? throw new NoSuchElementException($"No se encontro la tarjeta de '{text}'.");
+            card.FindElement(By.CssSelector("a[href*='/Libro/Delete/']")).Click();
+        }
     }
 }

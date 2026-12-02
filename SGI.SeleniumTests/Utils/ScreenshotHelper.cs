@@ -1,22 +1,23 @@
 using OpenQA.Selenium;
 
-namespace SGI.SeleniumTests.Utils;
-
-public static class ScreenshotHelper
+namespace SGI.SeleniumTests.Utils
 {
-    public static string Capture(IWebDriver driver, string testName)
+    public static class ScreenshotHelper
     {
-        var baseDir = AppDomain.CurrentDomain.BaseDirectory;
-        var screenshotsDir = Path.Combine(baseDir, "Screenshots");
-        Directory.CreateDirectory(screenshotsDir);
+        public static string Capture(IWebDriver driver, string testName)
+        {
+            var baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            var carpetaCapturas = Path.Combine(baseDir, "Screenshots");
+            Directory.CreateDirectory(carpetaCapturas);
 
-        var safeName = string.Join("_", testName.Split(Path.GetInvalidFileNameChars()));
-        var fileName = $"{safeName}_{DateTime.Now:yyyyMMdd_HHmmss_fff}.png";
-        var fullPath = Path.Combine(screenshotsDir, fileName);
+            var nombreLimpio = string.Join("_", testName.Split(Path.GetInvalidFileNameChars()));
+            var archivo = $"{nombreLimpio}_{DateTime.Now:yyyyMMdd_HHmmss_fff}.png";
+            var rutaCompleta = Path.Combine(carpetaCapturas, archivo);
 
-        var screenshot = ((ITakesScreenshot)driver).GetScreenshot();
-        screenshot.SaveAsFile(fullPath);
+            var screenshot = ((ITakesScreenshot)driver).GetScreenshot();
+            screenshot.SaveAsFile(rutaCompleta);
 
-        return Path.Combine("..", "Screenshots", fileName).Replace("\\", "/");
+            return Path.Combine("..", "Screenshots", archivo).Replace("\\", "/");
+        }
     }
 }

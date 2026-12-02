@@ -1,100 +1,95 @@
 using SGI.SeleniumTests.Pages;
 
-namespace SGI.SeleniumTests.Tests;
-
-[TestFixture]
-public class US04_UpdateLibroTests : BaseTest
+namespace SGI.SeleniumTests.Tests
 {
-    protected override string StoryName => "US-04: Modificar los datos de un libro existente";
-    protected override string JiraStoryId => "SGIB-5";
-
-    [Test]
-    [Property("JiraId", "SGIB-16")]
-    [Property("TestCode", "TC-04.1")]
-    [Property("TestType", "Camino feliz")]
-    public void TC04_1_Editar_Titulo_De_Libro_Existente()
+    [TestFixture]
+    public class US04_UpdateLibroTests : BaseTest
     {
-        LoginAsBibliotecario();
-        var tituloOriginal = CreateUniqueTestBook("Libro Editar");
+        protected override string StoryName => "US-04: Modificar los datos de un libro existente";
+        protected override string JiraStoryId => "SGIB-5";
 
-        var indexPage = new LibroIndexPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
-        indexPage.Navigate();
-        indexPage.Search(tituloOriginal);
-        indexPage.ClickEditForBook(tituloOriginal);
-
-        var editPage = new LibroEditPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
-        var nuevoTitulo = $"Selenium QA Editado {DateTime.Now:HHmmssfff}";
-        editPage.SetTitulo(nuevoTitulo);
-        editPage.Submit();
-
-        Wait.Until(d => d.Url.EndsWith("/Libro", StringComparison.OrdinalIgnoreCase) ||
-                        d.Url.Contains("/Libro/Index", StringComparison.OrdinalIgnoreCase));
-
-        indexPage.Search(nuevoTitulo);
-        Assert.That(indexPage.IsBookVisibleByTitleOrIsbn(nuevoTitulo), Is.True, "El título editado debe reflejarse en el catálogo.");
-    }
-
-    [Test]
-    [Property("JiraId", "SGIB-17")]
-    [Property("TestCode", "TC-04.2")]
-    [Property("TestType", "Negativa")]
-    public void TC04_2_Editar_Libro_Con_Titulo_Vacio_No_Guarda()
-    {
-        LoginAsBibliotecario();
-        var tituloOriginal = CreateUniqueTestBook("Libro Edit Negativo");
-
-        var indexPage = new LibroIndexPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
-        indexPage.Navigate();
-        indexPage.Search(tituloOriginal);
-        indexPage.ClickEditForBook(tituloOriginal);
-
-        var editPage = new LibroEditPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
-        editPage.SetTitulo("");
-        editPage.Submit();
-
-        Assert.Multiple(() =>
+        [Test]
+        [Property("JiraId", "SGIB-16")]
+        [Property("TestCode", "TC-04.1")]
+        [Property("TestType", "Camino feliz")]
+        public void TC04_1_EditarTitulo()
         {
-            Assert.That(Driver.Url, Does.Contain("/Libro/Edit/").IgnoreCase, "Debe permanecer en la vista Edit.");
-            Assert.That(editPage.IsBrowserFormValid(), Is.False, "El campo Titulo vacío debe bloquear el envío.");
-        });
+            IniciarSesionAdmin();
+            var tituloInicial = CrearLibroPrueba("Libro Editar");
 
-        // Verificar que el título original sigue intacto
-        indexPage.Navigate();
-        indexPage.Search(tituloOriginal);
-        Assert.That(indexPage.IsBookVisibleByTitleOrIsbn(tituloOriginal), Is.True);
-    }
+            var catalogo = new LibroIndexPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            catalogo.Navigate();
+            catalogo.Search(tituloInicial);
+            catalogo.ClickEditForBook(tituloInicial);
 
-    [Test]
-    [Property("JiraId", "SGIB-18")]
-    [Property("TestCode", "TC-04.3")]
-    [Property("TestType", "Límites")]
-    public void TC04_3_Editar_Stock_En_Valores_Frontera()
-    {
-        LoginAsBibliotecario();
-        var titulo = CreateUniqueTestBook("Libro Edit Limite");
+            var formEditar = new LibroEditPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            var nuevoTitulo = $"Editado {DateTime.Now:HHmmssfff}";
+            formEditar.SetTitulo(nuevoTitulo);
+            formEditar.Submit();
 
-        var indexPage = new LibroIndexPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
-        indexPage.Navigate();
-        indexPage.Search(titulo);
-        indexPage.ClickEditForBook(titulo);
+            Wait.Until(d => d.Url.EndsWith("/Libro", StringComparison.OrdinalIgnoreCase) ||
+                            d.Url.Contains("/Libro/Index", StringComparison.OrdinalIgnoreCase));
 
-        var editPage = new LibroEditPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            catalogo.Search(nuevoTitulo);
+            Assert.IsTrue(catalogo.IsBookVisibleByTitleOrIsbn(nuevoTitulo), "no se ve el titulo nuevo");
+        }
 
-        // CantidadTotal = 1, Disponible = 0
-        editPage.SetQuantities(1, 0);
-        editPage.Submit();
-        Wait.Until(d => d.Url.EndsWith("/Libro", StringComparison.OrdinalIgnoreCase) ||
-                        d.Url.Contains("/Libro/Index", StringComparison.OrdinalIgnoreCase));
+        [Test]
+        [Property("JiraId", "SGIB-17")]
+        [Property("TestCode", "TC-04.2")]
+        [Property("TestType", "Negativa")]
+        public void TC04_2_EditarTituloVacio()
+        {
+            IniciarSesionAdmin();
+            var tituloOriginal = CrearLibroPrueba("Libro Edit Malo");
 
+            var catalogo = new LibroIndexPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            catalogo.Navigate();
+            catalogo.Search(tituloOriginal);
+            catalogo.ClickEditForBook(tituloOriginal);
 
-        indexPage.Search(titulo);
-        indexPage.ClickEditForBook(titulo);
-        editPage.SetQuantities(1, 1);
-        editPage.Submit();
-        Wait.Until(d => d.Url.EndsWith("/Libro", StringComparison.OrdinalIgnoreCase) ||
-                        d.Url.Contains("/Libro/Index", StringComparison.OrdinalIgnoreCase));
+            var formEditar = new LibroEditPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            formEditar.SetTitulo("");
+            formEditar.Submit();
 
-        indexPage.Search(titulo);
-        Assert.That(indexPage.IsBookVisibleByTitleOrIsbn(titulo), Is.True);
+            Assert.That(Driver.Url, Does.Contain("/Libro/Edit/").IgnoreCase);
+            Assert.IsFalse(formEditar.IsBrowserFormValid(), "no debe dejar enviar titulo vacio");
+
+            catalogo.Navigate();
+            catalogo.Search(tituloOriginal);
+            Assert.IsTrue(catalogo.IsBookVisibleByTitleOrIsbn(tituloOriginal));
+        }
+
+        [Test]
+        [Property("JiraId", "SGIB-18")]
+        [Property("TestCode", "TC-04.3")]
+        [Property("TestType", "Límites")]
+        public void TC04_3_EditarStockLimites()
+        {
+            IniciarSesionAdmin();
+            var libro = CrearLibroPrueba("Libro Stock");
+
+            var catalogo = new LibroIndexPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            catalogo.Navigate();
+            catalogo.Search(libro);
+            catalogo.ClickEditForBook(libro);
+
+            var formEditar = new LibroEditPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+
+            formEditar.SetQuantities(1, 0);
+            formEditar.Submit();
+            Wait.Until(d => d.Url.EndsWith("/Libro", StringComparison.OrdinalIgnoreCase) ||
+                            d.Url.Contains("/Libro/Index", StringComparison.OrdinalIgnoreCase));
+
+            catalogo.Search(libro);
+            catalogo.ClickEditForBook(libro);
+            formEditar.SetQuantities(1, 1);
+            formEditar.Submit();
+            Wait.Until(d => d.Url.EndsWith("/Libro", StringComparison.OrdinalIgnoreCase) ||
+                            d.Url.Contains("/Libro/Index", StringComparison.OrdinalIgnoreCase));
+
+            catalogo.Search(libro);
+            Assert.IsTrue(catalogo.IsBookVisibleByTitleOrIsbn(libro));
+        }
     }
 }
