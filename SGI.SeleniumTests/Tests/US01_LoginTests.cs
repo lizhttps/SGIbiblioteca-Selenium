@@ -14,6 +14,8 @@ public class US01_LoginTests : BaseTest
     [Property("TestType", "Camino feliz")]
     public void TC01_1_Login_Exitoso_Y_Logout_Como_Bibliotecario()
     {
+
+        // TEST BASADOS EN LAS HISTORIAS DE USUAIRO.
         EnsureBibliotecarioCredentialsConfigured();
 
         // Verificar que acceso sin sesión a ruta protegida redirige a Login
@@ -61,12 +63,12 @@ public class US01_LoginTests : BaseTest
         var loginPage = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
         loginPage.Navigate();
 
-        // 1. Campos vacíos
+        //  Campos vacíos
         loginPage.Login("", "");
         Wait.Until(d => !string.IsNullOrWhiteSpace(loginPage.GetErrorMessages()));
         Assert.That(loginPage.IsOnLoginPage(), Is.True, "Con campos vacíos debe permanecer en Login.");
 
-        // 2. Cadena larga (256 caracteres)
+        //  Cadena larga (256 caracteres)
         var longEmail = new string('a', 240) + "@test.com";
         var longPassword = new string('x', 256);
         loginPage.Login(longEmail, longPassword);

@@ -24,7 +24,6 @@ public class LibroIndexPage : BasePage
     public void Search(string text)
     {
         ClearAndType(SearchInput, text);
-        // Trigger keyup explicitly in case Clear/SendKeys needs it
         var js = (IJavaScriptExecutor)Driver;
         js.ExecuteScript("if (typeof filtrarLibros === 'function') filtrarLibros();");
     }
@@ -52,21 +51,21 @@ public class LibroIndexPage : BasePage
     public void ClickDetailsForBook(string text)
     {
         var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
-            ?? throw new NoSuchElementException($"No se encontró tarjeta de libro con texto '{text}'.");
+            ?? throw new NoSuchElementException($"No se encontro tarjeta de libro con texto '{text}'.");
         card.FindElement(By.CssSelector("a[href*='/Libro/Details/']")).Click();
     }
 
     public void ClickEditForBook(string text)
     {
         var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
-            ?? throw new NoSuchElementException($"No se encontró tarjeta de libro con texto '{text}'.");
+            ?? throw new NoSuchElementException($"No se encontro tarjeta de libro con texto '{text}'.");
         card.FindElement(By.CssSelector("a[href*='/Libro/Edit/']")).Click();
     }
 
     public void ClickDeleteForBook(string text)
     {
         var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
-            ?? throw new NoSuchElementException($"No se encontró tarjeta de libro con texto '{text}'.");
+            ?? throw new NoSuchElementException($"No se encontoó tarjeta de libro con texo '{text}'.");
         card.FindElement(By.CssSelector("a[href*='/Libro/Delete/']")).Click();
     }
 }

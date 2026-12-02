@@ -70,6 +70,8 @@ public abstract class BaseTest
             ScreenshotRelativePath = screenshotPath,
             ExecutedAt = DateTime.Now
         });
+
+        HtmlReportGenerator.GenerateReport(Settings.BaseUrl, Settings.Browser);
     }
 
     protected void EnsureBibliotecarioCredentialsConfigured()

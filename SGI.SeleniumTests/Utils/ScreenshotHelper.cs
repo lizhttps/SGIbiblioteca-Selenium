@@ -17,7 +17,6 @@ public static class ScreenshotHelper
         var screenshot = ((ITakesScreenshot)driver).GetScreenshot();
         screenshot.SaveAsFile(fullPath);
 
-        // Return relative path from Reports/TestReport.html to Screenshots/<fileName>
         return Path.Combine("..", "Screenshots", fileName).Replace("\\", "/");
     }
 }

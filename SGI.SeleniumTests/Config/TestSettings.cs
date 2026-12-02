@@ -22,8 +22,6 @@ public class TestSettings
 
         var settings = new TestSettings();
         config.GetSection("SeleniumSettings").Bind(settings);
-
-        // Allow fallback to standard environment variables without prefix if set
         var envEmail = Environment.GetEnvironmentVariable("SGI_BIBLIOTECARIO_EMAIL");
         var envPass = Environment.GetEnvironmentVariable("SGI_BIBLIOTECARIO_PASSWORD");
         if (!string.IsNullOrWhiteSpace(envEmail)) settings.BibliotecarioEmail = envEmail;

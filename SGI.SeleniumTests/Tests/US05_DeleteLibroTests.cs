@@ -67,7 +67,7 @@ public class US05_DeleteLibroTests : BaseTest
 
         var deletePage = new LibroDeletePage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
 
-        // ID = 0
+        
         deletePage.NavigateById(0);
         Assert.Multiple(() =>
         {
@@ -75,7 +75,7 @@ public class US05_DeleteLibroTests : BaseTest
             Assert.That(Driver.PageSource, Does.Not.Contain("HTTP ERROR 500").IgnoreCase);
         });
 
-        // ID = int.MaxValue (2147483647)
+       
         deletePage.NavigateById(2147483647);
         Assert.Multiple(() =>
         {

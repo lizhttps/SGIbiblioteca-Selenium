@@ -86,7 +86,7 @@ public class US04_UpdateLibroTests : BaseTest
         Wait.Until(d => d.Url.EndsWith("/Libro", StringComparison.OrdinalIgnoreCase) ||
                         d.Url.Contains("/Libro/Index", StringComparison.OrdinalIgnoreCase));
 
-        // Volver a editar: CantidadTotal = 1, Disponible = 1 (Disponible == CantidadTotal)
+
         indexPage.Search(titulo);
         indexPage.ClickEditForBook(titulo);
         editPage.SetQuantities(1, 1);

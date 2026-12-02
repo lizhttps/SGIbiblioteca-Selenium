@@ -74,7 +74,7 @@ public class US03_ReadLibroTests : BaseTest
         indexPage.Search(new string('x', 255));
         Assert.That(indexPage.IsNoResultsVisible(), Is.True);
 
-        // Caracteres especiales / posible XSS
+        // Caracteres especiales 
         indexPage.Search("'\"><script>alert(1)</script>");
         Assert.Multiple(() =>
         {

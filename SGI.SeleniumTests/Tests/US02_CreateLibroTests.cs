@@ -5,7 +5,7 @@ namespace SGI.SeleniumTests.Tests;
 [TestFixture]
 public class US02_CreateLibroTests : BaseTest
 {
-    protected override string StoryName => "US-02: Registrar un nuevo libro en el catálogo";
+    protected override string StoryName => "US-02: Registrar un nuevo libro en el catalogo";
     protected override string JiraStoryId => "SGIB-3";
 
     [Test]
@@ -72,13 +72,13 @@ public class US02_CreateLibroTests : BaseTest
 
         var createPage = new LibroCreatePage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
 
-        //  Valores inválidos en frontera (CantidadTotal = 0, CantidadDisponible = -1)
+        //  Valores inválidos 
         createPage.FillForm("Libro Limite Invalido", "Autor", "978-0000001", "Pruebas", 0, -1);
         createPage.Submit();
         Assert.That(createPage.IsBrowserFormValid(), Is.False, "CantidadTotal=0 y Disponible=-1 deben ser bloqueados por min.");
         Assert.That(Driver.Url, Does.Contain("/Libro/Create").IgnoreCase);
 
-        //  Valores válidos en frontera (CantidadTotal = 1, CantidadDisponible = 0)
+        
         var tituloValido = $"Libro Limite Valido {DateTime.Now:HHmmssfff}";
         createPage.FillForm(tituloValido, "Autor", $"978-{DateTime.Now:HHmmssfff}", "Pruebas", 1, 0);
         createPage.Submit();
