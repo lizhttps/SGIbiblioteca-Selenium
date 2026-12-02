@@ -27,7 +27,7 @@ namespace SGI.SeleniumTests.Utils
         public static string GenerateReport(string baseUrl, string browser)
         {
             var baseDir = AppDomain.CurrentDomain.BaseDirectory;
-            var reportsDir = Path.Combine(baseDir, "Reports");
+            var reportsDir = Path.Combine(baseDir, "reports");
             Directory.CreateDirectory(reportsDir);
             var reportPath = Path.Combine(reportsDir, "TestReport.html");
 
@@ -110,8 +110,48 @@ namespace SGI.SeleniumTests.Utils
             sb.AppendLine("</body>");
             sb.AppendLine("</html>");
 
-            File.WriteAllText(reportPath, sb.ToString(), Encoding.UTF8);
+            var htmlContent = sb.ToString();
+            File.WriteAllText(reportPath, htmlContent, Encoding.UTF8);
+            MirrorToRepository(baseDir, htmlContent, list);
             return reportPath;
+        }
+
+        /// <summary>
+        /// Copia el reporte HTML y sus capturas hacia las carpetas versionadas reports/ y screenshots/ en la raíz del repositorio.
+        /// </summary>
+        private static void MirrorToRepository(string baseDir, string htmlContent, List<TestResultEntry> entries)
+        {
+            var repoRoot = FindRepositoryRoot(baseDir);
+            if (repoRoot == null) return;
+
+            var repoReportsDir = Path.Combine(repoRoot, "reports");
+            var repoScreenshotsDir = Path.Combine(repoRoot, "screenshots");
+            Directory.CreateDirectory(repoReportsDir);
+            Directory.CreateDirectory(repoScreenshotsDir);
+
+            File.WriteAllText(Path.Combine(repoReportsDir, "TestReport.html"), htmlContent, Encoding.UTF8);
+
+            foreach (var entry in entries)
+            {
+                if (string.IsNullOrWhiteSpace(entry.ScreenshotRelativePath)) continue;
+                var fileName = Path.GetFileName(entry.ScreenshotRelativePath);
+                var srcPath = Path.Combine(baseDir, "screenshots", fileName);
+                if (File.Exists(srcPath))
+                {
+                    File.Copy(srcPath, Path.Combine(repoScreenshotsDir, fileName), overwrite: true);
+                }
+            }
+        }
+
+        private static string? FindRepositoryRoot(string startDir)
+        {
+            var dir = new DirectoryInfo(startDir);
+            for (int i = 0; i < 6 && dir != null; i++, dir = dir.Parent)
+            {
+                if (File.Exists(Path.Combine(dir.FullName, "SGIbiblioteca.sln")))
+                    return dir.FullName;
+            }
+            return null;
         }
     }
 }

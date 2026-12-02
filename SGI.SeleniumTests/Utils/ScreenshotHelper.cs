@@ -7,7 +7,7 @@ namespace SGI.SeleniumTests.Utils
         public static string Capture(IWebDriver driver, string testName)
         {
             var baseDir = AppDomain.CurrentDomain.BaseDirectory;
-            var carpetaCapturas = Path.Combine(baseDir, "Screenshots");
+            var carpetaCapturas = Path.Combine(baseDir, "screenshots");
             Directory.CreateDirectory(carpetaCapturas);
 
             var nombreLimpio = string.Join("_", testName.Split(Path.GetInvalidFileNameChars()));
@@ -17,7 +17,7 @@ namespace SGI.SeleniumTests.Utils
             var screenshot = ((ITakesScreenshot)driver).GetScreenshot();
             screenshot.SaveAsFile(rutaCompleta);
 
-            return Path.Combine("..", "Screenshots", archivo).Replace("\\", "/");
+            return Path.Combine("..", "screenshots", archivo).Replace("\\", "/");
         }
     }
 }

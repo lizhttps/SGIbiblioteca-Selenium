@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reporte de Pruebas Selenium - SGIbiblioteca</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f4f6f9; color: #1f2937; margin: 0; padding: 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header { background: #1e3a8a; color: #fff; padding: 20px 24px; border-radius: 12px; margin-bottom: 20px; }
+    .header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    .header p { margin: 0; font-size: 13px; opacity: 0.9; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .card { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); text-align: center; }
+    .card .val { font-size: 26px; font-weight: 700; }
+    .card .lbl { font-size: 12px; color: #6b7280; margin-top: 4px; }
+    .pass { color: #059669; } .fail { color: #dc2626; } .info { color: #2563eb; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e5e7eb; vertical-align: top; font-size: 13px; }
+    th { background: #f9fafb; font-weight: 600; color: #374151; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .badge-pass { background: #d1fae5; color: #065f46; }
+    .badge-fail { background: #fee2e2; color: #991b1b; }
+    .badge-type { background: #e0e7ff; color: #1e40af; }
+    .thumb { max-width: 220px; border-radius: 6px; border: 1px solid #d1d5db; display: block; margin-top: 4px; }
+    .err { color: #b91c1c; font-family: Consolas, monospace; font-size: 11px; white-space: pre-wrap; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Reporte de Ejecución — Pruebas Automatizadas Selenium (SGIbiblioteca)</h1>
+      <p>Fecha: 2026-12-02 13:52:36 | Navegador: Firefox | URL Base: https://localhost:7044</p>
+    </div>
+    <div class="summary">
+      <div class="card"><div class="val info">15</div><div class="lbl">Total Casos</div></div>
+      <div class="card"><div class="val pass">15</div><div class="lbl">Exitosos</div></div>
+      <div class="card"><div class="val fail">0</div><div class="lbl">Fallidos</div></div>
+      <div class="card"><div class="val info">100%</div><div class="lbl">Tasa de Éxito</div></div>
+      <div class="card"><div class="val">59,03s</div><div class="lbl">Duración Total</div></div>
+    </div>
+    <table>
+      <thead><tr><th>Historia / Jira</th><th>Caso</th><th>Tipo</th><th>Estado</th><th>Duración</th><th>Captura</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>US-01: Iniciar sesi&#243;n en el sistema como Bibliotecario</strong><br/><small>SGIB-7</small></td>
+          <td><strong>TC-01.1</strong><br/>TC01_1_LoginYLogout</td>
+          <td><span class="badge badge-type">Camino feliz</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>2,70s</td>
+          <td><a href="../screenshots/TC01_1_LoginYLogout_20261202_135004_746.png" target="_blank"><img class="thumb" src="../screenshots/TC01_1_LoginYLogout_20261202_135004_746.png" alt="Captura TC-01.1" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-01: Iniciar sesi&#243;n en el sistema como Bibliotecario</strong><br/><small>SGIB-8</small></td>
+          <td><strong>TC-01.2</strong><br/>TC01_2_CredencialesIncorrectas</td>
+          <td><span class="badge badge-type">Negativa</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>1,20s</td>
+          <td><a href="../screenshots/TC01_2_CredencialesIncorrectas_20261202_135012_622.png" target="_blank"><img class="thumb" src="../screenshots/TC01_2_CredencialesIncorrectas_20261202_135012_622.png" alt="Captura TC-01.2" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-01: Iniciar sesi&#243;n en el sistema como Bibliotecario</strong><br/><small>SGIB-9</small></td>
+          <td><strong>TC-01.3</strong><br/>TC01_3_CamposVaciosYTextoLargo</td>
+          <td><span class="badge badge-type">L&#237;mites</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>1,78s</td>
+          <td><a href="../screenshots/TC01_3_CamposVaciosYTextoLargo_20261202_135021_120.png" target="_blank"><img class="thumb" src="../screenshots/TC01_3_CamposVaciosYTextoLargo_20261202_135021_120.png" alt="Captura TC-01.3" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-02: Registrar un nuevo libro en el cat&#225;logo</strong><br/><small>SGIB-10</small></td>
+          <td><strong>TC-02.1</strong><br/>TC02_1_CrearLibroValido</td>
+          <td><span class="badge badge-type">Camino feliz</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>3,55s</td>
+          <td><a href="../screenshots/TC02_1_CrearLibroValido_20261202_135031_462.png" target="_blank"><img class="thumb" src="../screenshots/TC02_1_CrearLibroValido_20261202_135031_462.png" alt="Captura TC-02.1" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-02: Registrar un nuevo libro en el cat&#225;logo</strong><br/><small>SGIB-11</small></td>
+          <td><strong>TC-02.2</strong><br/>TC02_2_TituloVacioNoGuarda</td>
+          <td><span class="badge badge-type">Negativa</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>3,29s</td>
+          <td><a href="../screenshots/TC02_2_TituloVacioNoGuarda_20261202_135041_507.png" target="_blank"><img class="thumb" src="../screenshots/TC02_2_TituloVacioNoGuarda_20261202_135041_507.png" alt="Captura TC-02.2" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-02: Registrar un nuevo libro en el cat&#225;logo</strong><br/><small>SGIB-12</small></td>
+          <td><strong>TC-02.3</strong><br/>TC02_3_LimitesInventario</td>
+          <td><span class="badge badge-type">L&#237;mites</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>4,27s</td>
+          <td><a href="../screenshots/TC02_3_LimitesInventario_20261202_135052_363.png" target="_blank"><img class="thumb" src="../screenshots/TC02_3_LimitesInventario_20261202_135052_363.png" alt="Captura TC-02.3" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-03: Consultar el listado y el detalle de libros</strong><br/><small>SGIB-13</small></td>
+          <td><strong>TC-03.1</strong><br/>TC03_1_BuscarYVerDetalle</td>
+          <td><span class="badge badge-type">Camino feliz</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>4,22s</td>
+          <td><a href="../screenshots/TC03_1_BuscarYVerDetalle_20261202_135103_235.png" target="_blank"><img class="thumb" src="../screenshots/TC03_1_BuscarYVerDetalle_20261202_135103_235.png" alt="Captura TC-03.1" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-03: Consultar el listado y el detalle de libros</strong><br/><small>SGIB-14</small></td>
+          <td><strong>TC-03.2</strong><br/>TC03_2_BusquedaEIdInexistentes</td>
+          <td><span class="badge badge-type">Negativa</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>5,54s</td>
+          <td><a href="../screenshots/TC03_2_BusquedaEIdInexistentes_20261202_135115_384.png" target="_blank"><img class="thumb" src="../screenshots/TC03_2_BusquedaEIdInexistentes_20261202_135115_384.png" alt="Captura TC-03.2" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-03: Consultar el listado y el detalle de libros</strong><br/><small>SGIB-15</small></td>
+          <td><strong>TC-03.3</strong><br/>TC03_3_BusquedaCaracteresEspeciales</td>
+          <td><span class="badge badge-type">L&#237;mites</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>6,05s</td>
+          <td><a href="../screenshots/TC03_3_BusquedaCaracteresEspeciales_20261202_135128_139.png" target="_blank"><img class="thumb" src="../screenshots/TC03_3_BusquedaCaracteresEspeciales_20261202_135128_139.png" alt="Captura TC-03.3" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-04: Modificar los datos de un libro existente</strong><br/><small>SGIB-16</small></td>
+          <td><strong>TC-04.1</strong><br/>TC04_1_EditarTitulo</td>
+          <td><span class="badge badge-type">Camino feliz</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>7,19s</td>
+          <td><a href="../screenshots/TC04_1_EditarTitulo_20261202_135142_041.png" target="_blank"><img class="thumb" src="../screenshots/TC04_1_EditarTitulo_20261202_135142_041.png" alt="Captura TC-04.1" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-04: Modificar los datos de un libro existente</strong><br/><small>SGIB-17</small></td>
+          <td><strong>TC-04.2</strong><br/>TC04_2_EditarTituloVacio</td>
+          <td><span class="badge badge-type">Negativa</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>4,54s</td>
+          <td><a href="../screenshots/TC04_2_EditarTituloVacio_20261202_135153_260.png" target="_blank"><img class="thumb" src="../screenshots/TC04_2_EditarTituloVacio_20261202_135153_260.png" alt="Captura TC-04.2" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-04: Modificar los datos de un libro existente</strong><br/><small>SGIB-18</small></td>
+          <td><strong>TC-04.3</strong><br/>TC04_3_EditarStockLimites</td>
+          <td><span class="badge badge-type">L&#237;mites</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>4,57s</td>
+          <td><a href="../screenshots/TC04_3_EditarStockLimites_20261202_135204_642.png" target="_blank"><img class="thumb" src="../screenshots/TC04_3_EditarStockLimites_20261202_135204_642.png" alt="Captura TC-04.3" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-05: Eliminar un libro del cat&#225;logo</strong><br/><small>SGIB-19</small></td>
+          <td><strong>TC-05.1</strong><br/>TC05_1_EliminarLibro</td>
+          <td><span class="badge badge-type">Camino feliz</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>4,37s</td>
+          <td><a href="../screenshots/TC05_1_EliminarLibro_20261202_135215_766.png" target="_blank"><img class="thumb" src="../screenshots/TC05_1_EliminarLibro_20261202_135215_766.png" alt="Captura TC-05.1" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-05: Eliminar un libro del cat&#225;logo</strong><br/><small>SGIB-20</small></td>
+          <td><strong>TC-05.2</strong><br/>TC05_2_CancelarEliminacion</td>
+          <td><span class="badge badge-type">Negativa</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>3,99s</td>
+          <td><a href="../screenshots/TC05_2_CancelarEliminacion_20261202_135226_881.png" target="_blank"><img class="thumb" src="../screenshots/TC05_2_CancelarEliminacion_20261202_135226_881.png" alt="Captura TC-05.2" /></a></td>
+        </tr>
+        <tr>
+          <td><strong>US-05: Eliminar un libro del cat&#225;logo</strong><br/><small>SGIB-21</small></td>
+          <td><strong>TC-05.3</strong><br/>TC05_3_DeleteIdsExtremos</td>
+          <td><span class="badge badge-type">L&#237;mites</span></td>
+          <td><span class="badge badge-pass">Passed</span></td>
+          <td>1,77s</td>
+          <td><a href="../screenshots/TC05_3_DeleteIdsExtremos_20261202_135235_596.png" target="_blank"><img class="thumb" src="../screenshots/TC05_3_DeleteIdsExtremos_20261202_135235_596.png" alt="Captura TC-05.3" /></a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

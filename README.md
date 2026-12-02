@@ -24,8 +24,8 @@ Repositorio para la **Tarea 4: Pruebas Automatizadas con Selenium** (ITLA), impl
   - ❌ Prueba negativa
   - ⚠️ Prueba de límites
 - **Evidencias generadas automáticamente:**
-  - Reporte HTML con resultados de ejecución
-  - Capturas de pantalla automáticas por cada escenario de prueba
+  - Reporte HTML con resultados de ejecución ([`reports/TestReport.html`](reports/TestReport.html))
+  - Capturas de pantalla automáticas por cada escenario de prueba ([`screenshots/`](screenshots/))
 
 
 ## 🚀 Cómo Ejecutar la Aplicación y las Pruebas
@@ -47,6 +47,22 @@ dotnet run --project SGI.APII --launch-profile https
 # Terminal 2 — Iniciar SGI.WEB (https://localhost:7044)
 dotnet run --project SGI.WEB --launch-profile https
 ```
+
+### 4. Ejecutar las pruebas automatizadas con Selenium
+Crear `SGI.SeleniumTests/appsettings.Local.json` con las credenciales de un usuario `Bibliotecario`:
+```json
+{
+  "SeleniumSettings": {
+    "BibliotecarioEmail": "correo@ejemplo.com",
+    "BibliotecarioPassword": "tu_password"
+  }
+}
+```
+Luego ejecutar:
+```powershell
+dotnet test SGI.SeleniumTests/SGI.SeleniumTests.csproj
+```
+El reporte HTML se genera automáticamente en `reports/TestReport.html` junto con las capturas en `screenshots/`.
 
 ---
 
